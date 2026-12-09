@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -15,6 +14,13 @@ pipeline {
             steps {
                 echo 'Checking Docker Image...'
                 bat 'docker images'
+            }
+        }
+
+        stage('Run Docker Container') {
+            steps {
+                echo 'Starting Docker Container...'
+                bat 'docker run -d --name devops-website -p 8080:80 devops-static-website:v1'
             }
         }
     }
