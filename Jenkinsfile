@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -23,10 +24,12 @@ pipeline {
                 bat 'docker run -d --name devops-website -p 8081:80 devops-static-website:v1'
             }
         }
-          stage('Website Health Check') {
+
+        stage('Website Health Check') {
             steps {
                 echo 'Checking Website Availability...'
                 bat 'curl.exe -f http://localhost:8081'
             }
         }
+    }
 }
